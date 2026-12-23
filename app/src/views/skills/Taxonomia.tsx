@@ -79,7 +79,7 @@ export function Taxonomia() {
     <>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6, transition: revealT(420), ...rv(on) }}>
         <h2 style={h2}>Mapa de habilidades · Personal operativo</h2>
-        <p style={lead(760)}>{TAX_LINES.length} competencias en 12 familias de retail y operación. {mobile ? 'Toca una habilidad del abanico para ver su detalle.' : 'Pasa el cursor sobre una habilidad del abanico para ver su detalle.'}</p>
+        <p style={lead(760)}>{TAX_LINES.length} competencias en 12 familias de retail y operación, construidas sobre la taxonomía APQC. {mobile ? 'Toca una habilidad del abanico para ver su detalle.' : 'Pasa el cursor sobre una habilidad del abanico para ver su detalle.'}</p>
       </div>
       <div style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', ...card(16), transition: revealT(420), ...rv(on, 0, 0, 120) }}>
         {mobile ? (

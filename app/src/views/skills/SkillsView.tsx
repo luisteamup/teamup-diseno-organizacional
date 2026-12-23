@@ -9,7 +9,7 @@ import { Sucesion } from './Sucesion';
 import { Empleados } from './Empleados';
 
 /** [id, etiqueta, ancho fijo del botón en px] — el indicador se desliza con esos anchos. */
-const TABS: [SkillTab, string, number][] = [['brechas', 'Brechas', 104], ['tax', 'Taxonomía', 120], ['career', 'Career path', 124], ['suc', 'Sucesión', 108], ['emp', 'Empleados', 116]];
+const TABS: [SkillTab, string, number][] = [['brechas', 'Brechas', 104], ['tax', 'Taxonomía', 120], ['career', 'Career path', 124], ['suc', 'Mapa de talento', 148], ['emp', 'Empleados', 116]];
 
 export function SkillsView() {
   const s = useApp();

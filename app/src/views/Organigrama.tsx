@@ -6,6 +6,7 @@ import { OUT, STD, revealT, rv } from '../lib/anim';
 import { ease, fmt, initials } from '../lib/format';
 import { useMobile } from '../lib/useMobile';
 import { actions, useApp } from '../state/store';
+import { FlagEditor, FlagBadges, useFlags } from './flags';
 import { caps, card, cardTitle } from '../components/styles';
 
 const SEGS: [OrgVersion, string][] = [['actual', 'Actual'], ['propuesta', 'Propuesta'], ['ai', 'Propuesta +AI']];
@@ -25,6 +26,7 @@ export function Organigrama() {
   const mobile = useMobile();
   const on = s.entered;
   const e = ease(s.p);
+  const flags = useFlags();
   const ver = s.ver;
   const l2 = ORG[ver];
   const isProp = ver === 'propuesta';
@@ -127,6 +129,7 @@ export function Organigrama() {
                         <span style={caps}>{n.level + ' · ' + n.hc + ' personas'}</span>
                         <span style={{ fontSize: 14, fontWeight: 700, lineHeight: 1.25, color: 'var(--tu-navy-600)' }}>{n.title}</span>
                         <span style={{ fontSize: 12, color: 'var(--tu-grey-600)' }}>{n.name}</span>
+                        <FlagBadges f={flags.get(n.title)} />
                         {n.tag && (
                           <span style={{ marginTop: 'auto', paddingTop: 6, display: 'flex' }}>
                             <Badge tone={n.tagTone ?? 'neutral'} size="sm">{n.tag}</Badge>
@@ -168,6 +171,7 @@ export function Organigrama() {
                       <span style={{ fontSize: 12, color: ai ? 'var(--tu-violet-600)' : 'var(--tu-grey-500)' }}>
                         {ai ? 'Absorbe ' + fmt(c.hoursPerMonth) + ' h/mes' : c.hc + (c.hc === 1 ? ' persona' : ' personas')}
                       </span>
+                      {!ai && <FlagEditor id={c.title} compact />}
                     </div>
                   );
                 })}
@@ -177,7 +181,7 @@ export function Organigrama() {
         </div>
 
         {/* Panel del nodo seleccionado */}
-        <div style={{ flex: '1 1 280px', maxWidth: mobile ? 'none' : 380, ...card(16), display: 'flex', flexDirection: 'column', overflow: 'hidden', position: mobile ? 'static' : 'sticky', top: 88, transition: revealT(380), ...rv(on, 0, 0, 200) }}>
+        <div style={{ flex: '1 1 280px', maxWidth: mobile ? 'none' : 380, ...card(16), display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'static', transition: revealT(380), ...rv(on, 0, 0, 200) }}>
           <div style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 12, borderBottom: '1px solid var(--tu-grey-100)' }}>
             <span style={caps}>{node.level + (node.tag ? ' · ' + node.tag : '')}</span>
             <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-.018em', lineHeight: 1.2, color: 'var(--tu-navy-600)' }}>{node.title}</span>
@@ -185,6 +189,10 @@ export function Organigrama() {
               <span style={{ width: 32, height: 32, borderRadius: 999, background: 'var(--tu-grey-100)', color: 'var(--tu-grey-600)', fontSize: 12, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{initials(node.name)}</span>
               <span style={{ fontSize: 14, color: 'var(--tu-grey-700)' }}>{node.name}</span>
             </div>
+          </div>
+          <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--tu-grey-100)', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <span style={caps}>Estado del puesto · editable</span>
+            <FlagEditor id={node.title} />
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', borderBottom: '1px solid var(--tu-grey-100)' }}>
             <div style={{ padding: '16px 20px', borderRight: '1px solid var(--tu-grey-100)', display: 'flex', flexDirection: 'column', gap: 2 }}>

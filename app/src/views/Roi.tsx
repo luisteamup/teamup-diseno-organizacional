@@ -3,7 +3,8 @@ import { actions, useApp } from '../state/store';
 import { OUT, STD, revealT, rv } from '../lib/anim';
 import { ease, fmt } from '../lib/format';
 import { EMPS, STATUS_COLOR, STATUS_TONE, STRATEGIES, TEC_BY_ID, readyLabel, type Employee } from '../lib/talent';
-import { CARGA, DEPTS, type Department } from '../data';
+import { AI_COST, AUTOMATIONS, CARGA, DEPTS, type Department } from '../data';
+import { Button } from '../ds/Button';
 import { Badge } from '../ds/Badge';
 import { Icon } from '../ds/Icon';
 import { H } from '../ds/Hover';
@@ -31,6 +32,10 @@ const TOTAL = DEPTS.reduce((a, d) => a + d.hc * d.avgSalary, 0);
 const HC_TOTAL = DEPTS.reduce((a, d) => a + d.hc, 0);
 const PERF_WEIGHTED = DEPTS.reduce((a, d) => a + d.perf * d.hc, 0) / HC_TOTAL;
 const BELOW_COST = DEPTS.reduce((a, d) => a + d.mix.below * d.avgSalary, 0) * 12 * CARGA;
+const OPS = DEPTS.find((d) => d.id === 'ops')!;
+const OPS_BELOW_COST = OPS.mix.below * OPS.avgSalary * 12 * CARGA;
+const OPS_PLANS = EMPS.filter((x) => x.dept === 'ops' && x.status !== 'Cumple').length;
+const AI_NET_YEAR = (AUTOMATIONS.reduce((a, r) => a + r.monthlySavings, 0) - AI_COST) * 12;
 
 export function Roi() {
   const s = useApp();
@@ -56,12 +61,38 @@ export function Roi() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       {/* Hero */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6, transition: revealT(), ...rv(on) }}>
-        <h1 style={h1}>
-          Cuánto cuesta cada área y <strong style={h1Strong}>cuánto devuelve</strong>.
+        <h1 style={mobile ? { ...h1, fontSize: 26 } : h1}>
+          Cada año pagas <strong style={{ ...h1Strong, color: 'var(--tu-danger)' }}>{M + ((BELOW_COST * e) / 1e6).toFixed(1)}M</strong> en nómina que <strong style={h1Strong}>no está dando resultados</strong>.
         </h1>
         <p style={lead()}>
-          Organigrama actual. Nómina de septiembre 2026 con carga social de 35%. Selecciona un área para ver quién cumple los resultados esperados.
+          La organización cumple {Math.round(PERF_WEIGHTED)}% de sus resultados esperados, contra una meta de 80%. Cifras con nómina de septiembre 2026 y carga social de 35%; el costo corresponde a quienes hoy están en «No cumple».
         </p>
+      </div>
+
+      {/* La pregunta para dirección: mover Operaciones */}
+      <div style={{ ...card(16), border: '2px solid var(--tu-navy-600)', padding: mobile ? 16 : 24, display: 'flex', flexDirection: 'column', gap: 16, transition: revealT(), ...rv(on, 0, 0, 80) }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <span style={caps}>Operaciones · «Devuelve, pero no cumple»</span>
+          <span style={{ fontSize: mobile ? 19 : 22, fontWeight: 800, letterSpacing: '-.02em', color: 'var(--tu-navy-600)' }}>¿Quieres mover Operaciones a «Rinde y devuelve»? Este es el plan.</span>
+          <span style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--tu-grey-600)' }}>
+            Devuelve {OPS.roi.toFixed(1)}x por cada peso de nómina, pero cumple {OPS.perf}% (meta 80%). {OPS.mix.below} personas no cumplen, con un costo anual de {M + (OPS_BELOW_COST / 1e6).toFixed(1)}M.
+          </span>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(240px,100%),1fr))', gap: 12 }}>
+          {[
+            { k: 'Fase 1 · Ganancias rápidas', t: 'Planes de 90 días', d: OPS_PLANS + ' colaboradores clave evaluados de Operaciones están en riesgo o no cumplen. Cada uno tiene diagnóstico y plan.', cta: 'Ver quiénes son', go: () => actions.selectDept('ops') },
+            { k: 'Fase 2 · Rediseño', t: 'De 7 reportes directos a 3', d: 'Dirección de operaciones integrada y dos gerencias de zona para dar seguimiento cercano a las sucursales.', cta: 'Ver organigrama propuesto', go: () => actions.openProposal() },
+            { k: 'Fase 3 · IA', t: M + (AI_NET_YEAR / 1e6).toFixed(2) + 'M de ahorro neto anual', d: 'Seis asistentes IA en toda la empresa absorben tareas repetitivas; las personas pasan a puestos nuevos.', cta: 'Ver propuesta con IA', go: () => actions.goAi() },
+          ].map((f) => (
+            <div key={f.k} style={{ border: '1px solid var(--tu-grey-200)', borderRadius: 12, padding: 16, display: 'flex', flexDirection: 'column', gap: 8, background: 'var(--tu-grey-25)' }}>
+              <span style={caps}>{f.k}</span>
+              <span style={cardTitle}>{f.t}</span>
+              <span style={{ fontSize: 13, lineHeight: 1.55, color: 'var(--tu-grey-600)' }}>{f.d}</span>
+              <span style={{ marginTop: 'auto', paddingTop: 6 }}><Button variant="secondary" size="sm" onClick={f.go}>{f.cta}</Button></span>
+            </div>
+          ))}
+        </div>
+        <span><Button variant="primary" size="sm" icon="circle-check" onClick={() => actions.go('seg')}>Dar seguimiento al plan</Button></span>
       </div>
 
       {/* KPIs */}

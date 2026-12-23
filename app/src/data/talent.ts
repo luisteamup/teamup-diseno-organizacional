@@ -86,7 +86,7 @@ export const EMPLOYEES: EmployeeSource[] = [
 
 /** Cuadrantes de la matriz 9-box, clave "potencial-desempeño" (0 bajo · 2 alto). */
 export const NINE_BOX: Record<string, NineBoxCell> = {
-  "2-2": {"title":"Estrella","action":"Promover","move":"Sube","description":"Desempeño alto y potencial alto. Listos para el siguiente puesto o para cubrir una sucesión."},
+  "2-2": {"title":"Estrella","action":"Promover","move":"Sube","description":"Desempeño alto y potencial alto. Candidatos al siguiente puesto."},
   "2-1": {"title":"Alto potencial","action":"Desarrollar para subir","move":"Sube","description":"Potencial alto con desempeño en desarrollo. Suben con un plan de formación de 6 a 12 meses."},
   "2-0": {"title":"Enigma","action":"Acompañar de cerca","move":"Se desarrolla","description":"Potencial alto, pero hoy no entregan resultados. Revisar carga y entorno antes de decidir."},
   "1-2": {"title":"Alto desempeño","action":"Ampliar su rol","move":"Sube","description":"Entregan resultados con potencial medio. Crecen ampliando responsabilidades en su área."},

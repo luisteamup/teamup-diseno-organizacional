@@ -3,7 +3,7 @@ import { EMPS, type PerfStatus } from '../lib/talent';
 import type { OrgVersion } from '../data';
 import { ORG } from '../data';
 
-export type View = 'resumen' | 'org' | 'puestos' | 'skills' | 'roi';
+export type View = 'resumen' | 'org' | 'puestos' | 'skills' | 'roi' | 'seg';
 export type SkillTab = 'brechas' | 'tax' | 'career' | 'suc' | 'emp';
 export type RoleTab = 'desc' | 'tareas' | 'kpis' | 'skills';
 
@@ -51,7 +51,7 @@ export interface AppState {
 }
 
 const initial: AppState = {
-  view: 'resumen', ver: 'actual', sel: null, filter: 'Todos', entered: false, sub: false, p: 0, toast: false,
+  view: 'roi', ver: 'actual', sel: null, filter: 'Todos', entered: false, sub: false, p: 0, toast: false,
   role: null, dOpen: false, dtab: 'desc', dsub: false, skCat: 'Todas', skSort: 'gap', skSel: null, sksub: true,
   skTab: 'brechas', roiDept: 'ops', roiOpen: 1, roiOS: true, roiSub: true, nbSel: '2-2', tecLvl: 'Todas', tecSub: true,
   empSel: 0, empDept: 'Todas', empSub: true, roiPop: false, empPop: false, tecPop: false, brand: false, navOpen: false,

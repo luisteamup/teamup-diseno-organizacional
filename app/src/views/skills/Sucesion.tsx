@@ -15,7 +15,7 @@ import { EmployeeProfile } from './EmployeeProfile';
 import { TecPopup } from './TecPopup';
 
 const MOVE_STATS: [Move, string, string][] = [
-  ['Sube', 'Suben', 'Promoción o sucesión'],
+  ['Sube', 'Suben', 'Candidatos a más responsabilidad'],
   ['Se desarrolla', 'Se desarrollan', 'Plan de 90 días'],
   ['Se mantiene', 'Se mantienen', 'Upskilling puntual'],
   ['Se reubica', 'Se reubican', 'Puesto con mejor ajuste'],
@@ -59,7 +59,7 @@ function NineBox({ on, sel }: { on: boolean; sel: string }) {
   return (
     <div style={{ flex: '1 1 100%', minWidth: 0, ...card(16), padding: mobile ? 14 : 20, display: 'flex', flexDirection: 'column', gap: 14, transition: revealT(), ...rv(on, 0, 0, 140) }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
-        <span style={cardTitle}>Matriz de talento 9-box</span>
+        <span style={cardTitle}>Matriz desempeño y potencial</span>
         <span style={{ fontSize: 12, color: 'var(--tu-grey-500)' }}>Desempeño vs. potencial · selecciona un cuadrante</span>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: mobile ? '20px repeat(3,minmax(0,1fr))' : '24px repeat(3,minmax(0,1fr))', gap: mobile ? 6 : 8 }}>
@@ -195,7 +195,7 @@ function SuccessionCards({ on }: { on: boolean }) {
               <Badge tone={inc ? MOVE_TONE[inc.move] : 'info'} size="sm">{inc ? inc.move : 'Puesto nuevo'}</Badge>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <span style={caps}>Sucesores</span>
+              <span style={caps}>Candidatos</span>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {r.successors.map((n) => <SuccessorChip key={n} n={n} role={r.role} />)}
               </div>
@@ -212,14 +212,14 @@ function SuccessionTable({ on }: { on: boolean }) {
   return (
     <div style={{ ...card(16), overflow: 'hidden', transition: revealT(), ...rv(on, 0, 0, 300) }}>
       <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--tu-grey-100)', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
-        <span style={cardTitle}>Plan de sucesión · posiciones clave</span>
+        <span style={cardTitle}>Candidatos por posición clave</span>
         <span style={{ fontSize: 12, color: 'var(--tu-grey-500)' }}>Preparación calculada contra el perfil del puesto destino</span>
       </div>
       {mobile ? <SuccessionCards on={on} /> : (
       <div style={{ overflowX: 'auto', overflowY: 'hidden' }}>
         <div style={{ minWidth: 900 }}>
           <div style={tableHead(SUCC_COLS)}>
-            <span>Posición</span><span>Titular</span><span>Riesgo</span><span>Sucesores</span>
+            <span>Posición</span><span>Titular</span><span>Riesgo</span><span>Candidatos</span>
           </div>
           {SUCCESSION.map((r, i) => {
             const inc = r.incumbent ? EMP_BY_NAME[r.incumbent] : null;
@@ -280,11 +280,11 @@ export function Sucesion() {
     <>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6, transition: revealT(), ...rv(on) }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-          <h2 style={h2}>Plan de sucesión</h2>
+          <h2 style={h2}>Mapa de talento 9-box</h2>
           <Button variant="secondary" size="sm" icon="graduation-cap" onClick={() => actions.openTec()}>Oferta académica</Button>
         </div>
         <p style={lead()}>
-          Quién está listo para subir, quién necesita desarrollo y quién tendría mejor ajuste en otro puesto. Evaluación de {EMPS.length} colaboradores clave y 7 posiciones críticas. Haz clic en una persona para ver su perfil.
+          Una fotografía de desempeño y potencial para decidir a quién desarrollar, mover o reconocer. Es el punto de partida de un plan de sucesión, no el plan completo. Evaluación de {EMPS.length} colaboradores clave y 7 posiciones críticas. Haz clic en una persona para ver su perfil.
         </p>
       </div>
       <MoveStats on={on} e={ease(s.p)} />
