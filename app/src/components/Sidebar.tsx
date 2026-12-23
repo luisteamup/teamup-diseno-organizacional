@@ -10,11 +10,12 @@ import { actions, useApp, type View } from '../state/store';
 import { caps } from './styles';
 
 export const NAV: { id: View; label: string; icon: IconName; title: string }[] = [
-  { id: 'resumen', label: 'Resumen', icon: 'layout-dashboard', title: 'Diagnóstico organizacional' },
+  { id: 'roi', label: 'Rendimiento vs ROI', icon: 'trending-up', title: 'Rendimiento vs ROI' },
   { id: 'org', label: 'Organigrama', icon: 'network', title: 'Organigrama' },
   { id: 'puestos', label: 'Catálogo de puestos', icon: 'briefcase', title: 'Catálogo de puestos' },
-  { id: 'skills', label: 'Skill Intelligence', icon: 'brain', title: 'Skill Intelligence Layer' },
-  { id: 'roi', label: 'Rendimiento vs ROI', icon: 'trending-up', title: 'Rendimiento vs ROI' },
+  { id: 'seg', label: 'Seguimiento', icon: 'circle-check', title: 'Seguimiento de cambios' },
+  { id: 'skills', label: 'Palancas de crecimiento', icon: 'sparkles', title: 'Palancas de crecimiento' },
+  { id: 'resumen', label: 'Contexto actual', icon: 'layout-dashboard', title: 'Contexto de la organización' },
 ];
 
 export function Sidebar() {

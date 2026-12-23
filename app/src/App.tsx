@@ -9,6 +9,7 @@ import { Organigrama } from './views/Organigrama';
 import { Puestos } from './views/Puestos';
 import { SkillsView } from './views/skills/SkillsView';
 import { Roi } from './views/Roi';
+import { Seguimiento } from './views/Seguimiento';
 import { useMobile } from './lib/useMobile';
 
 export function App() {
@@ -37,6 +38,7 @@ export function App() {
           {s.view === 'puestos' && <Puestos />}
           {s.view === 'skills' && <SkillsView />}
           {s.view === 'roi' && <Roi />}
+          {s.view === 'seg' && <Seguimiento />}
         </main>
       </div>
       <RoleDrawer />

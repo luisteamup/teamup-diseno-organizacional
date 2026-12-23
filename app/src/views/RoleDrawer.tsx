@@ -174,7 +174,7 @@ function RoleDetail({ index, tabIdx }: { index: number; tabIdx: number }) {
                     style={linkBtn}
                     hover={{ color: 'var(--tu-navy-600)' }}
                   >
-                    Ver en Skill Intelligence →
+                    Ver en Palancas de crecimiento →
                   </H>
                 </div>
               );

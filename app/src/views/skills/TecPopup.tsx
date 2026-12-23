@@ -33,7 +33,7 @@ const succRow = (t: TecProgram): Row => {
 
 const VARIANTS = {
   career: { list: TEC, row: careerRow, title: 'Oferta Tecmilenio aplicable', note: ' programas ligados a los puestos actuales', countCol: 'Elegibles' },
-  suc: { list: TEC_SUCC, row: succRow, title: 'Oferta Tecmilenio para preparar sucesores', note: ' programas ligados a las posiciones clave', countCol: 'Sucesores' },
+  suc: { list: TEC_SUCC, row: succRow, title: 'Oferta Tecmilenio para preparar candidatos', note: ' programas ligados a las posiciones clave', countCol: 'Candidatos' },
 };
 
 /** Pop-up «Oferta académica»: catálogo Tecmilenio filtrable por nivel. */
